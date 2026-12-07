@@ -1,0 +1,388 @@
+{
+  "entities": {
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Customer account profile, avatar, saved delivery details, and role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "defaultAddress": { "type": "string" },
+        "city": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "CustomerAddress": {
+      "title": "CustomerAddress",
+      "description": "Saved delivery address belonging to a customer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "phone": { "type": "string" },
+        "streetAddress": { "type": "string" },
+        "city": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "recipientName", "phone", "streetAddress", "city", "isDefault", "createdAt", "updatedAt"]
+    },
+    "RecentlyViewedItem": {
+      "title": "RecentlyViewedItem",
+      "description": "Recently viewed product history per customer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "title": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "title", "price", "viewedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Backend role record for Owner Admin and authorized administrators.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER_ADMIN", "ADMIN"] },
+        "active": { "type": "boolean" },
+        "grantedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "role", "active", "grantedByUid", "createdAt", "updatedAt"]
+    },
+    "AdminDeviceSession": {
+      "title": "AdminDeviceSession",
+      "description": "Registered multi-device session for Owner Admin / Admin revocation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "platform": { "type": "string" },
+        "revoked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastActiveAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "deviceName", "platform", "revoked", "createdAt", "lastActiveAt"]
+    },
+    "DeliveryStaffRecord": {
+      "title": "DeliveryStaffRecord",
+      "description": "Authorized delivery staff member profile and availability.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "phone": { "type": "string" },
+        "vehicleType": { "type": "string" },
+        "active": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "active", "available", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category managed by administrators.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string" },
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "iconKey", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Product brand entity managed by administrators.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string" },
+        "name": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item with SKU, subcategories, merchandising flags, multi-image URLs, and stock.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string" },
+        "title": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "stockCount": { "type": "integer" },
+        "available": { "type": "boolean" },
+        "imageUrl": { "type": "string" },
+        "imageUrls": { "type": "array" },
+        "badge": { "type": "string" },
+        "specs": { "type": "array" },
+        "variants": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "isFlashSale": { "type": "boolean" },
+        "isSpecialOffer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "brand", "category", "price", "stockCount", "imageUrl", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Dedicated inventory stock record per product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "sku": { "type": "string" },
+        "stockQuantity": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productTitle", "sku", "stockQuantity", "lowStockThreshold", "updatedAt"]
+    },
+    "StockAlert": {
+      "title": "StockAlert",
+      "description": "Out-of-stock notification subscription created by a shopper.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "email": { "type": "string" },
+        "notified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productTitle", "email", "notified", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Customer shopping cart line item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "productBrand": { "type": "string" },
+        "productImageUrl": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "selectedVariant": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productTitle", "productBrand", "productImageUrl", "unitPrice", "quantity", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Order with full lifecycle, WhatsApp pending confirmation support, returns/refunds, staff assignment, earnings, live GPS, and safety state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "PENDING_WHATSAPP_CONFIRMATION", "ACCEPTED", "PROCESSING", "PACKED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED", "RETURN_REQUESTED", "REFUNDED", "REJECTED"] },
+        "paymentMethod": { "type": "string", "enum": ["COD"] },
+        "orderChannel": { "type": "string", "enum": ["IN_APP", "WHATSAPP"] },
+        "whatsappMessage": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "itemCount": { "type": "integer" },
+        "items": { "type": "array" },
+        "shippingName": { "type": "string" },
+        "shippingPhone": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "shippingCity": { "type": "string" },
+        "shippingPostalCode": { "type": "string" },
+        "trackingCode": { "type": "string" },
+        "estimatedDeliveryText": { "type": "string" },
+        "promoCode": { "type": "string" },
+        "cancellationRequested": { "type": "boolean" },
+        "cancellationReason": { "type": "string" },
+        "returnRequested": { "type": "boolean" },
+        "returnReason": { "type": "string" },
+        "refundAmount": { "type": "number" },
+        "deliveryStaffId": { "type": "string" },
+        "deliveryStaffName": { "type": "string" },
+        "staffAssignmentStatus": { "type": "string", "enum": ["UNASSIGNED", "ASSIGNED", "ACCEPTED", "REJECTED"] },
+        "deliveryLat": { "type": "number" },
+        "deliveryLng": { "type": "number" },
+        "locationSharingEnabled": { "type": "boolean" },
+        "deliverySafetyFlagged": { "type": "boolean" },
+        "safetyConfirmed": { "type": "boolean" },
+        "safetyNote": { "type": "string" },
+        "deliveryProblemNote": { "type": "string" },
+        "deliveryEarnings": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderNumber", "status", "paymentMethod", "subtotal", "deliveryFee", "discount", "totalAmount", "itemCount", "items", "shippingName", "shippingPhone", "shippingAddress", "shippingCity", "trackingCode", "estimatedDeliveryText", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer rating and review for a product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "authorName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification feed item for customers, admins, or delivery staff.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "relatedOrderId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "title", "message", "category", "read", "createdAt", "updatedAt"]
+    },
+    "DeliveryLocationSafety": {
+      "title": "DeliveryLocationSafety",
+      "description": "Safety hazard report & discussion record for delivery zones.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "areaName": { "type": "string" },
+        "address": { "type": "string" },
+        "riskLevel": { "type": "string", "enum": ["LOW", "CAUTION", "UNSAFE"] },
+        "reason": { "type": "string" },
+        "discussionNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "DISCUSSED", "CONFIRMED_SAFE", "REROUTED_OR_CANCELLED"] },
+        "adminConfirmed": { "type": "boolean" },
+        "reportedByUid": { "type": "string" },
+        "reportedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["areaName", "address", "riskLevel", "reason", "status", "adminConfirmed", "reportedByUid", "reportedByName", "createdAt", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Discount promo code and promotional banner configuration.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "minSubtotal": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "subtitle", "discountPercent", "minSubtotal", "active", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer complaint, return inquiry, or help ticket managed by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "orderId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"] },
+        "adminResponse": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "category", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global platform configuration controlled by Owner Admin.",
+      "type": "object",
+      "properties": {
+        "codEnabled": { "type": "boolean" },
+        "onlinePaymentReady": { "type": "boolean" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "standardDeliveryFee": { "type": "number" },
+        "defaultCourierPayout": { "type": "number" },
+        "maintenanceMode": { "type": "boolean" },
+        "serviceAvailable": { "type": "boolean" },
+        "supportBanner": { "type": "string" },
+        "shopName": { "type": "string" },
+        "shopEmail": { "type": "string" },
+        "shopAddress": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "deliveryAreas": { "type": "array" },
+        "returnPolicyText": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["codEnabled", "onlinePaymentReady", "freeDeliveryThreshold", "standardDeliveryFee", "maintenanceMode", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/CustomerProfile" }, "description": "Customer profiles." },
+    "/users/{userId}/addresses/{addressId}": { "schema": { "$ref": "#/entities/CustomerAddress" }, "description": "Customer multiple delivery addresses." },
+    "/users/{userId}/recentlyViewed/{productId}": { "schema": { "$ref": "#/entities/RecentlyViewedItem" }, "description": "Recently viewed products." },
+    "/users/{userId}/cartItems/{cartItemId}": { "schema": { "$ref": "#/entities/CartItem" }, "description": "Customer cart items." },
+    "/users/{userId}/wishlist/{productId}": { "schema": { "$ref": "#/entities/CartItem" }, "description": "Customer wishlist." },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin role authorizations." },
+    "/adminSessions/{sessionId}": { "schema": { "$ref": "#/entities/AdminDeviceSession" }, "description": "Multi-device admin sessions & revocation." },
+    "/deliveryStaff/{userId}": { "schema": { "$ref": "#/entities/DeliveryStaffRecord" }, "description": "Delivery staff authorizations." },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Product categories." },
+    "/brands/{brandId}": { "schema": { "$ref": "#/entities/Brand" }, "description": "Product brands." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Product catalog." },
+    "/inventory/{productId}": { "schema": { "$ref": "#/entities/InventoryItem" }, "description": "Stock inventory records." },
+    "/stockAlerts/{alertId}": { "schema": { "$ref": "#/entities/StockAlert" }, "description": "Out-of-stock alert subscriptions." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders, WhatsApp orders, assignment, tracking, returns, and safety state." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Product ratings and reviews." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "User notifications." },
+    "/deliveryLocations/{locationId}": { "schema": { "$ref": "#/entities/DeliveryLocationSafety" }, "description": "Delivery safety hazards and resolutions." },
+    "/promotions/{promoId}": { "schema": { "$ref": "#/entities/Promotion" }, "description": "Promo codes and banners." },
+    "/supportTickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Customer support tickets and complaints." },
+    "/appSettings/{configId}": { "schema": { "$ref": "#/entities/AppSettings" }, "description": "Global store & WhatsApp settings." }
+  }
+}

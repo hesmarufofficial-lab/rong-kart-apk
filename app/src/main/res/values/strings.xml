@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Rong Kart</string>
+    <string name="brand_tagline">Curated Tech, Style &amp; Everyday Essentials</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_wishlist">Wishlist</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_account">Account</string>
+    <string name="search_placeholder">Search electronics, sneakers, home…</string>
+    <string name="auth_welcome_title">Shop Smarter with Rong Kart</string>
+    <string name="auth_welcome_subtitle">Express delivery, verified quality, and live order tracking from checkout to doorstep.</string>
+    <string name="auth_tab_signin">Sign In</string>
+    <string name="auth_tab_register">New Customer</string>
+    <string name="auth_google_button">Continue with Google</string>
+    <string name="registration_title">Complete Your Profile</string>
+    <string name="registration_subtitle">Set your delivery details once for one-tap express checkout.</string>
+    <string name="cart_empty_title">Your cart is feeling light</string>
+    <string name="cart_empty_subtitle">Explore trending gadgets, footwear, and lifestyle picks curated for you.</string>
+    <string name="cart_start_shopping">Start Shopping</string>
+    <string name="checkout_title">Express Checkout</string>
+    <string name="checkout_place_order">Place Order</string>
+    <string name="orders_empty_title">No orders placed yet</string>
+    <string name="orders_empty_subtitle">Your order history and real-time delivery tracking will appear here.</string>
+    <string name="order_tracking_title">Live Order Tracking</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="reviews_title">Customer Reviews</string>
+    <string name="admin_portal_title">Owner Admin Dashboard</string>
+    <string name="staff_portal_title">Delivery Staff Portal</string>
+</resources>
